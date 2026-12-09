@@ -1,0 +1,25 @@
+Catatan Rapat Koordinasi Rilis Aplikasi Kampus "KampusQu"
+Hari/Tanggal : Senin, 9 Juni 2025
+Waktu        : 10.00-11.10 WIB
+Tempat       : Ruang Rapat Lantai 3 / daring
+Peserta      : Nia (Ketua Panitia), Budi (Teknis), Sari (Humas), Rangga (Desain)
+
+1. Pembukaan
+Rapat dibuka pukul 10.05 WIB. Agenda utama: persiapan rilis versi 1.0 pada 30 Juni 2025.
+
+2. Status pengembangan
+Budi melaporkan modul presensi sudah selesai 80%. Modul pembayaran masih menunggu
+keputusan vendor. Peserta berdiskusi cukup panjang mengenai pilihan vendor pembayaran,
+namun belum ada keputusan akhir karena masih menunggu hasil negosiasi harga.
+
+3. Persiapan peluncuran
+- Nia akan menyiapkan draf undangan peluncuran sebelum Jumat.
+- Sari menyusun siaran pers dan mengunggahnya ke situs kampus paling lambat 27 Juni 2025.
+- Tim desain perlu memperbarui aset banner aplikasi.
+- Daftar hadir tamu undangan juga perlu disiapkan.
+- Budi mengatur ulang jadwal uji coba terbuka bersama tim QA sebelum rapat berikutnya.
+
+4. Lain-lain
+Rangga mengusulkan tema warna baru, tetapi belum diputuskan. Keputusan akan diambil
+setelah survei pengguna selesai.
+Rapat ditutup pukul 11.10 WIB.

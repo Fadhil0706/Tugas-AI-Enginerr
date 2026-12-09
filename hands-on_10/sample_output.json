@@ -1,0 +1,29 @@
+{
+  "action_items": [
+    {
+      "task": "menyiapkan draf undangan peluncuran",
+      "owner": "Nia",
+      "deadline_text": "sebelum Jumat"
+    },
+    {
+      "task": "menyusun siaran pers dan mengunggahnya ke situs kampus",
+      "owner": "Sari",
+      "deadline_text": "paling lambat 27 Juni 2025"
+    },
+    {
+      "task": "memperbarui aset banner aplikasi",
+      "owner": "Tim desain",
+      "deadline_text": null
+    },
+    {
+      "task": "menyiapkan daftar hadir tamu undangan",
+      "owner": null,
+      "deadline_text": null
+    },
+    {
+      "task": "mengatur ulang jadwal uji coba terbuka bersama tim QA",
+      "owner": "Budi",
+      "deadline_text": "sebelum rapat berikutnya"
+    }
+  ]
+}

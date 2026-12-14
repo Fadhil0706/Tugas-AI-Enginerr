@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+pydantic>=2
+requests
+python-dotenv
+httpx  # hanya untuk scripts/verify_paths.py (TestClient)

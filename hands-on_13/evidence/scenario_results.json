@@ -1,0 +1,694 @@
+[
+  {
+    "scenario": "429 (Retry-After: 3) -> 200",
+    "http_status": 200,
+    "provider_calls": 2,
+    "planned_delays_s": [
+      3.0
+    ],
+    "themes_returned": true,
+    "response_headers": {
+      "x-request-id": "8b3cf03a5b8c4a9d86d1c6748b9bc976"
+    },
+    "response_body": {
+      "request_id": "8b3cf03a5b8c4a9d86d1c6748b9bc976",
+      "themes": [
+        {
+          "theme": "Kualitas rasa dan aroma",
+          "sentiment": "positive",
+          "summary": "Pembeli memuji aroma dan keseimbangan rasa.",
+          "evidence_ids": [
+            "r1"
+          ]
+        },
+        {
+          "theme": "Pengemasan dan pengiriman",
+          "sentiment": "mixed",
+          "summary": "Pengiriman cepat, tetapi kemasan sempat penyok.",
+          "evidence_ids": [
+            "r2",
+            "r3"
+          ]
+        },
+        {
+          "theme": "Harga",
+          "sentiment": "negative",
+          "summary": "Harga dinilai lebih tinggi daripada pesaing.",
+          "evidence_ids": [
+            "r4"
+          ]
+        }
+      ]
+    },
+    "operation_event": {
+      "ts": "2026-12-14T00:00:00.000Z",
+      "event": "operation",
+      "request_id": "8b3cf03a5b8c4a9d86d1c6748b9bc976",
+      "operation": "review_insights.generate",
+      "model_id": "gpt-oss:120b",
+      "status": 200,
+      "outcome": "success",
+      "reason": null,
+      "latency_ms": 3950,
+      "attempts": 2,
+      "retry_count": 1,
+      "input_tokens": 1500,
+      "output_tokens": 500,
+      "estimated_cost_usd": 0.00175,
+      "usage_status": "partial",
+      "usage_uncertain_attempts": 0
+    },
+    "attempt_events": [
+      {
+        "ts": "2026-12-14T00:00:00.000Z",
+        "event": "provider_attempt",
+        "request_id": "8b3cf03a5b8c4a9d86d1c6748b9bc976",
+        "model_id": "gpt-oss:120b",
+        "attempt": 1,
+        "status": 429,
+        "outcome": "retryable_http",
+        "latency_ms": 150,
+        "retry_after_s": 3.0,
+        "planned_delay_ms": 3000,
+        "stop_reason": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "usage_certainty": "none_expected"
+      },
+      {
+        "ts": "2026-12-14T00:00:00.000Z",
+        "event": "provider_attempt",
+        "request_id": "8b3cf03a5b8c4a9d86d1c6748b9bc976",
+        "model_id": "gpt-oss:120b",
+        "attempt": 2,
+        "status": 200,
+        "outcome": "success",
+        "latency_ms": 800,
+        "retry_after_s": null,
+        "planned_delay_ms": null,
+        "stop_reason": null,
+        "input_tokens": 1500,
+        "output_tokens": 500,
+        "usage_certainty": "reported"
+      }
+    ]
+  },
+  {
+    "scenario": "503 x3",
+    "http_status": 503,
+    "provider_calls": 3,
+    "planned_delays_s": [
+      1.026,
+      2.137
+    ],
+    "themes_returned": false,
+    "response_headers": {
+      "x-request-id": "f9d0ba26aedd45a0a2e51c30889489a8"
+    },
+    "response_body": {
+      "request_id": "f9d0ba26aedd45a0a2e51c30889489a8",
+      "error": {
+        "code": "analysis_unavailable",
+        "message": "Analisis ulasan belum tersedia saat ini. Silakan coba lagi nanti; ulasan asli tetap dapat dibaca dari daftar ulasan produk."
+      },
+      "fallback": {
+        "original_reviews_available": true
+      }
+    },
+    "operation_event": {
+      "ts": "2026-12-14T00:00:00.000Z",
+      "event": "operation",
+      "request_id": "f9d0ba26aedd45a0a2e51c30889489a8",
+      "operation": "review_insights.generate",
+      "model_id": "gpt-oss:120b",
+      "status": 503,
+      "outcome": "fallback",
+      "reason": "max_attempts_reached",
+      "latency_ms": 3613,
+      "attempts": 3,
+      "retry_count": 2,
+      "input_tokens": null,
+      "output_tokens": null,
+      "estimated_cost_usd": null,
+      "usage_status": "unknown",
+      "usage_uncertain_attempts": 3
+    },
+    "attempt_events": [
+      {
+        "ts": "2026-12-14T00:00:00.000Z",
+        "event": "provider_attempt",
+        "request_id": "f9d0ba26aedd45a0a2e51c30889489a8",
+        "model_id": "gpt-oss:120b",
+        "attempt": 1,
+        "status": 503,
+        "outcome": "retryable_http",
+        "latency_ms": 150,
+        "retry_after_s": null,
+        "planned_delay_ms": 1026,
+        "stop_reason": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "usage_certainty": "uncertain"
+      },
+      {
+        "ts": "2026-12-14T00:00:00.000Z",
+        "event": "provider_attempt",
+        "request_id": "f9d0ba26aedd45a0a2e51c30889489a8",
+        "model_id": "gpt-oss:120b",
+        "attempt": 2,
+        "status": 503,
+        "outcome": "retryable_http",
+        "latency_ms": 150,
+        "retry_after_s": null,
+        "planned_delay_ms": 2137,
+        "stop_reason": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "usage_certainty": "uncertain"
+      },
+      {
+        "ts": "2026-12-14T00:00:00.000Z",
+        "event": "provider_attempt",
+        "request_id": "f9d0ba26aedd45a0a2e51c30889489a8",
+        "model_id": "gpt-oss:120b",
+        "attempt": 3,
+        "status": 503,
+        "outcome": "retryable_http",
+        "latency_ms": 150,
+        "retry_after_s": null,
+        "planned_delay_ms": null,
+        "stop_reason": "max_attempts_reached",
+        "input_tokens": null,
+        "output_tokens": null,
+        "usage_certainty": "uncertain"
+      }
+    ]
+  },
+  {
+    "scenario": "401",
+    "http_status": 502,
+    "provider_calls": 1,
+    "planned_delays_s": [],
+    "themes_returned": false,
+    "response_headers": {
+      "x-request-id": "c647b18523984095b0c3d5ec79e25351"
+    },
+    "response_body": {
+      "request_id": "c647b18523984095b0c3d5ec79e25351",
+      "error": {
+        "code": "integration_error",
+        "message": "Terjadi kesalahan integrasi dengan layanan analisis. Tim kami sudah dicatat."
+      }
+    },
+    "operation_event": {
+      "ts": "2026-12-14T00:00:00.000Z",
+      "event": "operation",
+      "request_id": "c647b18523984095b0c3d5ec79e25351",
+      "operation": "review_insights.generate",
+      "model_id": "gpt-oss:120b",
+      "status": 502,
+      "outcome": "integration_error",
+      "reason": "non_retryable_401",
+      "latency_ms": 150,
+      "attempts": 1,
+      "retry_count": 0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "estimated_cost_usd": null,
+      "usage_status": "unknown",
+      "usage_uncertain_attempts": 0
+    },
+    "attempt_events": [
+      {
+        "ts": "2026-12-14T00:00:00.000Z",
+        "event": "provider_attempt",
+        "request_id": "c647b18523984095b0c3d5ec79e25351",
+        "model_id": "gpt-oss:120b",
+        "attempt": 1,
+        "status": 401,
+        "outcome": "fatal_http",
+        "latency_ms": 150,
+        "retry_after_s": null,
+        "planned_delay_ms": null,
+        "stop_reason": "non_retryable_401",
+        "input_tokens": null,
+        "output_tokens": null,
+        "usage_certainty": "none_expected"
+      }
+    ]
+  },
+  {
+    "scenario": "200 dengan ID bukti asing",
+    "http_status": 502,
+    "provider_calls": 1,
+    "planned_delays_s": [],
+    "themes_returned": false,
+    "response_headers": {
+      "x-request-id": "1faf5715d92d49d4b82039c69bef6605"
+    },
+    "response_body": {
+      "request_id": "1faf5715d92d49d4b82039c69bef6605",
+      "error": {
+        "code": "integration_error",
+        "message": "Terjadi kesalahan integrasi dengan layanan analisis. Tim kami sudah dicatat."
+      }
+    },
+    "operation_event": {
+      "ts": "2026-12-14T00:00:00.000Z",
+      "event": "operation",
+      "request_id": "1faf5715d92d49d4b82039c69bef6605",
+      "operation": "review_insights.generate",
+      "model_id": "gpt-oss:120b",
+      "status": 502,
+      "outcome": "invalid_provider_output",
+      "reason": "foreign_evidence_id",
+      "latency_ms": 800,
+      "attempts": 1,
+      "retry_count": 0,
+      "input_tokens": 1500,
+      "output_tokens": 500,
+      "estimated_cost_usd": 0.00175,
+      "usage_status": "complete",
+      "usage_uncertain_attempts": 0
+    },
+    "attempt_events": [
+      {
+        "ts": "2026-12-14T00:00:00.000Z",
+        "event": "provider_attempt",
+        "request_id": "1faf5715d92d49d4b82039c69bef6605",
+        "model_id": "gpt-oss:120b",
+        "attempt": 1,
+        "status": 200,
+        "outcome": "success",
+        "latency_ms": 800,
+        "retry_after_s": null,
+        "planned_delay_ms": null,
+        "stop_reason": null,
+        "input_tokens": 1500,
+        "output_tokens": 500,
+        "usage_certainty": "reported"
+      }
+    ]
+  },
+  {
+    "scenario": "request invalid (reviews kosong)",
+    "http_status": 422,
+    "provider_calls": 0,
+    "planned_delays_s": [],
+    "themes_returned": false,
+    "response_headers": {
+      "x-request-id": "b6c320abae5e4d76a8d6910881d0a4cb"
+    },
+    "response_body": {
+      "request_id": "b6c320abae5e4d76a8d6910881d0a4cb",
+      "error": {
+        "code": "invalid_request",
+        "message": "Permintaan tidak valid."
+      },
+      "details": [
+        {
+          "loc": [
+            "body",
+            "reviews"
+          ],
+          "msg": "List should have at least 1 item after validation, not 0"
+        }
+      ]
+    },
+    "operation_event": {
+      "ts": "2026-12-14T00:00:00.000Z",
+      "event": "operation",
+      "request_id": "b6c320abae5e4d76a8d6910881d0a4cb",
+      "operation": "review_insights.generate",
+      "model_id": "gpt-oss:120b",
+      "status": 422,
+      "outcome": "invalid_request",
+      "reason": null,
+      "latency_ms": 0,
+      "attempts": 0,
+      "retry_count": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "usage_status": "not_applicable",
+      "usage_uncertain_attempts": 0
+    },
+    "attempt_events": []
+  },
+  {
+    "scenario": "jatah lokal habis",
+    "http_status": 429,
+    "provider_calls": 0,
+    "planned_delays_s": [],
+    "themes_returned": false,
+    "response_headers": {
+      "retry-after": "7",
+      "x-request-id": "fcd8479f17a347bdbf2405df519fc008"
+    },
+    "response_body": {
+      "request_id": "fcd8479f17a347bdbf2405df519fc008",
+      "error": {
+        "code": "rate_limited",
+        "message": "Batas penggunaan Anda sementara habis. Coba lagi setelah beberapa detik."
+      }
+    },
+    "operation_event": {
+      "ts": "2026-12-14T00:00:00.000Z",
+      "event": "operation",
+      "request_id": "fcd8479f17a347bdbf2405df519fc008",
+      "operation": "review_insights.generate",
+      "model_id": "gpt-oss:120b",
+      "status": 429,
+      "outcome": "rate_limited",
+      "reason": null,
+      "latency_ms": 0,
+      "attempts": 0,
+      "retry_count": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "usage_status": "not_applicable",
+      "usage_uncertain_attempts": 0
+    },
+    "attempt_events": [],
+    "limiter_calls": 1
+  },
+  {
+    "scenario": "429 (Retry-After: 60) melebihi anggaran",
+    "http_status": 503,
+    "provider_calls": 1,
+    "planned_delays_s": [],
+    "themes_returned": false,
+    "response_headers": {
+      "x-request-id": "ebfacb4627ab4472928be8a022c6b776"
+    },
+    "response_body": {
+      "request_id": "ebfacb4627ab4472928be8a022c6b776",
+      "error": {
+        "code": "analysis_unavailable",
+        "message": "Analisis ulasan belum tersedia saat ini. Silakan coba lagi nanti; ulasan asli tetap dapat dibaca dari daftar ulasan produk."
+      },
+      "fallback": {
+        "original_reviews_available": true
+      }
+    },
+    "operation_event": {
+      "ts": "2026-12-14T00:00:00.000Z",
+      "event": "operation",
+      "request_id": "ebfacb4627ab4472928be8a022c6b776",
+      "operation": "review_insights.generate",
+      "model_id": "gpt-oss:120b",
+      "status": 503,
+      "outcome": "fallback",
+      "reason": "retry_budget_exhausted",
+      "latency_ms": 150,
+      "attempts": 1,
+      "retry_count": 0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "estimated_cost_usd": null,
+      "usage_status": "unknown",
+      "usage_uncertain_attempts": 0
+    },
+    "attempt_events": [
+      {
+        "ts": "2026-12-14T00:00:00.000Z",
+        "event": "provider_attempt",
+        "request_id": "ebfacb4627ab4472928be8a022c6b776",
+        "model_id": "gpt-oss:120b",
+        "attempt": 1,
+        "status": 429,
+        "outcome": "retryable_http",
+        "latency_ms": 150,
+        "retry_after_s": 60.0,
+        "planned_delay_ms": null,
+        "stop_reason": "retry_budget_exhausted",
+        "input_tokens": null,
+        "output_tokens": null,
+        "usage_certainty": "none_expected"
+      }
+    ]
+  },
+  {
+    "scenario": "timeout -> 200",
+    "http_status": 200,
+    "provider_calls": 2,
+    "planned_delays_s": [
+      1.026
+    ],
+    "themes_returned": true,
+    "response_headers": {
+      "x-request-id": "7829bdfd27334670b2e0dd36cc56ab3e"
+    },
+    "response_body": {
+      "request_id": "7829bdfd27334670b2e0dd36cc56ab3e",
+      "themes": [
+        {
+          "theme": "Kualitas rasa dan aroma",
+          "sentiment": "positive",
+          "summary": "Pembeli memuji aroma dan keseimbangan rasa.",
+          "evidence_ids": [
+            "r1"
+          ]
+        },
+        {
+          "theme": "Pengemasan dan pengiriman",
+          "sentiment": "mixed",
+          "summary": "Pengiriman cepat, tetapi kemasan sempat penyok.",
+          "evidence_ids": [
+            "r2",
+            "r3"
+          ]
+        },
+        {
+          "theme": "Harga",
+          "sentiment": "negative",
+          "summary": "Harga dinilai lebih tinggi daripada pesaing.",
+          "evidence_ids": [
+            "r4"
+          ]
+        }
+      ]
+    },
+    "operation_event": {
+      "ts": "2026-12-14T00:00:00.000Z",
+      "event": "operation",
+      "request_id": "7829bdfd27334670b2e0dd36cc56ab3e",
+      "operation": "review_insights.generate",
+      "model_id": "gpt-oss:120b",
+      "status": 200,
+      "outcome": "success",
+      "reason": null,
+      "latency_ms": 21826,
+      "attempts": 2,
+      "retry_count": 1,
+      "input_tokens": 1500,
+      "output_tokens": 500,
+      "estimated_cost_usd": 0.00175,
+      "usage_status": "partial",
+      "usage_uncertain_attempts": 1
+    },
+    "attempt_events": [
+      {
+        "ts": "2026-12-14T00:00:00.000Z",
+        "event": "provider_attempt",
+        "request_id": "7829bdfd27334670b2e0dd36cc56ab3e",
+        "model_id": "gpt-oss:120b",
+        "attempt": 1,
+        "status": null,
+        "outcome": "timeout",
+        "latency_ms": 20000,
+        "retry_after_s": null,
+        "planned_delay_ms": 1026,
+        "stop_reason": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "usage_certainty": "uncertain"
+      },
+      {
+        "ts": "2026-12-14T00:00:00.000Z",
+        "event": "provider_attempt",
+        "request_id": "7829bdfd27334670b2e0dd36cc56ab3e",
+        "model_id": "gpt-oss:120b",
+        "attempt": 2,
+        "status": 200,
+        "outcome": "success",
+        "latency_ms": 800,
+        "retry_after_s": null,
+        "planned_delay_ms": null,
+        "stop_reason": null,
+        "input_tokens": 1500,
+        "output_tokens": 500,
+        "usage_certainty": "reported"
+      }
+    ]
+  },
+  {
+    "scenario": "timeout x2 lalu anggaran habis",
+    "http_status": 503,
+    "provider_calls": 2,
+    "planned_delays_s": [
+      1.026
+    ],
+    "themes_returned": false,
+    "response_headers": {
+      "x-request-id": "ce509d8bbbc64652b141dddb808a0aad"
+    },
+    "response_body": {
+      "request_id": "ce509d8bbbc64652b141dddb808a0aad",
+      "error": {
+        "code": "analysis_unavailable",
+        "message": "Analisis ulasan belum tersedia saat ini. Silakan coba lagi nanti; ulasan asli tetap dapat dibaca dari daftar ulasan produk."
+      },
+      "fallback": {
+        "original_reviews_available": true
+      }
+    },
+    "operation_event": {
+      "ts": "2026-12-14T00:00:00.000Z",
+      "event": "operation",
+      "request_id": "ce509d8bbbc64652b141dddb808a0aad",
+      "operation": "review_insights.generate",
+      "model_id": "gpt-oss:120b",
+      "status": 503,
+      "outcome": "fallback",
+      "reason": "retry_budget_exhausted",
+      "latency_ms": 41026,
+      "attempts": 2,
+      "retry_count": 1,
+      "input_tokens": null,
+      "output_tokens": null,
+      "estimated_cost_usd": null,
+      "usage_status": "unknown",
+      "usage_uncertain_attempts": 2
+    },
+    "attempt_events": [
+      {
+        "ts": "2026-12-14T00:00:00.000Z",
+        "event": "provider_attempt",
+        "request_id": "ce509d8bbbc64652b141dddb808a0aad",
+        "model_id": "gpt-oss:120b",
+        "attempt": 1,
+        "status": null,
+        "outcome": "timeout",
+        "latency_ms": 20000,
+        "retry_after_s": null,
+        "planned_delay_ms": 1026,
+        "stop_reason": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "usage_certainty": "uncertain"
+      },
+      {
+        "ts": "2026-12-14T00:00:00.000Z",
+        "event": "provider_attempt",
+        "request_id": "ce509d8bbbc64652b141dddb808a0aad",
+        "model_id": "gpt-oss:120b",
+        "attempt": 2,
+        "status": null,
+        "outcome": "timeout",
+        "latency_ms": 20000,
+        "retry_after_s": null,
+        "planned_delay_ms": null,
+        "stop_reason": "retry_budget_exhausted",
+        "input_tokens": null,
+        "output_tokens": null,
+        "usage_certainty": "uncertain"
+      }
+    ]
+  },
+  {
+    "scenario": "gangguan koneksi -> 200",
+    "http_status": 200,
+    "provider_calls": 2,
+    "planned_delays_s": [
+      1.026
+    ],
+    "themes_returned": true,
+    "response_headers": {
+      "x-request-id": "17bb7ce4507b467dbdc8e9fdbdd05584"
+    },
+    "response_body": {
+      "request_id": "17bb7ce4507b467dbdc8e9fdbdd05584",
+      "themes": [
+        {
+          "theme": "Kualitas rasa dan aroma",
+          "sentiment": "positive",
+          "summary": "Pembeli memuji aroma dan keseimbangan rasa.",
+          "evidence_ids": [
+            "r1"
+          ]
+        },
+        {
+          "theme": "Pengemasan dan pengiriman",
+          "sentiment": "mixed",
+          "summary": "Pengiriman cepat, tetapi kemasan sempat penyok.",
+          "evidence_ids": [
+            "r2",
+            "r3"
+          ]
+        },
+        {
+          "theme": "Harga",
+          "sentiment": "negative",
+          "summary": "Harga dinilai lebih tinggi daripada pesaing.",
+          "evidence_ids": [
+            "r4"
+          ]
+        }
+      ]
+    },
+    "operation_event": {
+      "ts": "2026-12-14T00:00:00.000Z",
+      "event": "operation",
+      "request_id": "17bb7ce4507b467dbdc8e9fdbdd05584",
+      "operation": "review_insights.generate",
+      "model_id": "gpt-oss:120b",
+      "status": 200,
+      "outcome": "success",
+      "reason": null,
+      "latency_ms": 1876,
+      "attempts": 2,
+      "retry_count": 1,
+      "input_tokens": 1500,
+      "output_tokens": 500,
+      "estimated_cost_usd": 0.00175,
+      "usage_status": "partial",
+      "usage_uncertain_attempts": 1
+    },
+    "attempt_events": [
+      {
+        "ts": "2026-12-14T00:00:00.000Z",
+        "event": "provider_attempt",
+        "request_id": "17bb7ce4507b467dbdc8e9fdbdd05584",
+        "model_id": "gpt-oss:120b",
+        "attempt": 1,
+        "status": null,
+        "outcome": "connection_error",
+        "latency_ms": 50,
+        "retry_after_s": null,
+        "planned_delay_ms": 1026,
+        "stop_reason": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "usage_certainty": "uncertain"
+      },
+      {
+        "ts": "2026-12-14T00:00:00.000Z",
+        "event": "provider_attempt",
+        "request_id": "17bb7ce4507b467dbdc8e9fdbdd05584",
+        "model_id": "gpt-oss:120b",
+        "attempt": 2,
+        "status": 200,
+        "outcome": "success",
+        "latency_ms": 800,
+        "retry_after_s": null,
+        "planned_delay_ms": null,
+        "stop_reason": null,
+        "input_tokens": 1500,
+        "output_tokens": 500,
+        "usage_certainty": "reported"
+      }
+    ]
+  }
+]
